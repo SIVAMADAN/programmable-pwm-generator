@@ -1,0 +1,9 @@
+# Yosys synthesis script for the parameterized PWM generator.
+# Run from the project root:
+#   yosys -s synthesis/pwm_generator.ys
+
+read_verilog rtl/pwm_generator.v
+hierarchy -check -top pwm_generator
+synth -top pwm_generator
+check
+stat
